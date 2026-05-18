@@ -1,16 +1,17 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import React from 'react';
-import { useColorScheme } from 'react-native';
+import { ThemeProvider } from '@/core/providers/themeProvider';
+import { ThemedLayout } from '@/shared/components/ThemedLayout';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-  return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
-  );
+const queryClient = new QueryClient();
+export default function RootLayout() {
+    return (
+        <ThemeProvider>
+            <QueryClientProvider client={queryClient}>
+                <SafeAreaProvider>
+                    <ThemedLayout />
+                </SafeAreaProvider>
+            </QueryClientProvider>
+        </ThemeProvider>
+    );
 }
