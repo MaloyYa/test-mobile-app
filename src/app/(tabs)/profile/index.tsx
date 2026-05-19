@@ -1,5 +1,5 @@
-import { useTheme } from '@/core/providers/themeProvider';
 import { Button } from '@/shared/components/Button';
+import { useTheme } from '@/shared/hooks/useTheme';
 import { Text, View } from 'react-native';
 
 export default function Index() {

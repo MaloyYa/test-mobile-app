@@ -1,8 +1,8 @@
-import { useTheme } from '@/core/providers/themeProvider';
 import { Stack } from 'expo-router';
 import React, { useMemo } from 'react';
 import { StatusBar } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useTheme } from '../hooks/useTheme';
 import { COLORS } from '../ui/theme/colors';
 
 export const ThemedLayout = () => {

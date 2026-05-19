@@ -1,13 +1,36 @@
-import { useTheme } from '@/core/providers/themeProvider';
-import { usePosts } from '@/shared/hooks/usePosts';
+import { useTheme } from '@/shared/hooks/useTheme';
 import { COLORS } from '@/shared/ui/theme/colors';
-import { useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { Post } from '../components/Post';
+import { usePosts } from '../hooks/usePosts';
 
 export const PostScreen = () => {
     const { data, isError, error, isLoading } = usePosts();
+    const [refreshing, setRefreshing] = useState<boolean>(false);
+
     const width = useWindowDimensions().width;
+
+    const numsColumns = useMemo(() => {
+        if (width < 675) {
+            return 1;
+        } else if (width < 900) {
+            return 2;
+        } else if (width < 1220) {
+            return 4;
+        } else {
+            return 5;
+        }
+    }, [width]);
+
+    const onRefresh = useCallback(() => {
+        setRefreshing(true);
+
+        setTimeout(() => {
+            setRefreshing(false);
+        }, 2000);
+    }, []);
+
     const { theme } = useTheme();
 
     const backgroundColor = useMemo(() => {
@@ -38,17 +61,23 @@ export const PostScreen = () => {
         <FlatList
             data={data ?? []}
             renderItem={({ item }) => <Post {...item} />}
+            key={numsColumns}
             keyExtractor={(item) => String(item.id)}
-            numColumns={2}
-            columnWrapperStyle={{
-                gap: 12,
-                paddingHorizontal: 16,
-                paddingTop: 16,
-            }}
-            contentContainerStyle={{
-                paddingBottom: 20,
-                backgroundColor: theme === 'light' ? COLORS.white : COLORS.dark,
-            }}
+            numColumns={numsColumns}
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            initialNumToRender={10}
+            maxToRenderPerBatch={5}
+            columnWrapperStyle={
+                numsColumns > 1
+                    ? {
+                          gap: 12,
+                          paddingHorizontal: 8,
+                          paddingVertical: 4,
+                      }
+                    : undefined
+            }
+            contentContainerStyle={[styles.contentContainer, backgroundColor]}
             ListEmptyComponent={<Text style={styles.emptyText}>Список пуст</Text>}
         />
     );
@@ -59,6 +88,9 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
+    },
+    contentContainer: {
+        padding: 10,
     },
     emptyText: {
         textAlign: 'center',

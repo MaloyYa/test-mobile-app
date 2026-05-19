@@ -1,6 +1,6 @@
-import { useTheme } from '@/core/providers/themeProvider';
 import React from 'react';
 import { Pressable, PressableProps, StyleSheet, Text } from 'react-native';
+import { useTheme } from '../hooks/useTheme';
 import { typography } from '../ui/theme/typography';
 
 type TButton = PressableProps & {
