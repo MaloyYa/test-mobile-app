@@ -1,12 +1,15 @@
+import { LoadingIndicator } from '@/shared/components/LoadingIndicator';
 import { useTheme } from '@/shared/hooks/useTheme';
-import { COLORS } from '@/shared/ui/theme/colors';
+import { ColorScheme } from '@/shared/ui/theme/colorScheme';
+import { AxiosError } from 'axios';
 import { useCallback, useMemo, useState } from 'react';
-import { ActivityIndicator, FlatList, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { FlatList, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { Post } from '../components/Post';
 import { usePosts } from '../hooks/usePosts';
 
 export const PostScreen = () => {
-    const { data, isError, error, isLoading } = usePosts();
+    const { data, isError, error, isLoading, refetch } = usePosts();
+
     const [refreshing, setRefreshing] = useState<boolean>(false);
 
     const width = useWindowDimensions().width;
@@ -23,36 +26,29 @@ export const PostScreen = () => {
         }
     }, [width]);
 
-    const onRefresh = useCallback(() => {
+    const onRefresh = useCallback(async () => {
         setRefreshing(true);
-
-        setTimeout(() => {
+        try {
+            await refetch();
+        } catch (error) {
+            if (error instanceof AxiosError) {
+                console.log(error.message);
+            }
+        } finally {
             setRefreshing(false);
-        }, 2000);
+        }
     }, []);
 
     const { theme } = useTheme();
 
-    const backgroundColor = useMemo(() => {
-        return { backgroundColor: theme === 'light' ? COLORS.white : COLORS.dark };
-    }, [theme]);
-
-    if (isLoading) {
-        return (
-            <View style={[styles.centerContainer, backgroundColor]}>
-                <ActivityIndicator
-                    size="large"
-                    color={COLORS.purple}
-                />
-                <Text style={{ marginTop: 10 }}>Загрузка...</Text>
-            </View>
-        );
+    if (isLoading || refreshing) {
+        return <LoadingIndicator />;
     }
 
     if (isError) {
         return (
-            <View style={[styles.centerContainer, backgroundColor]}>
-                <Text style={{ color: 'red' }}>Ошибка: {error?.message}</Text>
+            <View style={[styles.centerContainer, { backgroundColor: ColorScheme[theme].backgroundColor }]}>
+                <Text style={{ color: 'red' }}>Error: {error?.message}</Text>
             </View>
         );
     }
@@ -77,7 +73,7 @@ export const PostScreen = () => {
                       }
                     : undefined
             }
-            contentContainerStyle={[styles.contentContainer, backgroundColor]}
+            contentContainerStyle={[styles.contentContainer, { backgroundColor: ColorScheme[theme].backgroundColor }]}
             ListEmptyComponent={<Text style={styles.emptyText}>Список пуст</Text>}
         />
     );

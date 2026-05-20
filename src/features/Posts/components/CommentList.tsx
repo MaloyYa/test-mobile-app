@@ -1,7 +1,7 @@
 import { useTheme } from '@/shared/hooks/useTheme';
 import { COLORS } from '@/shared/ui/theme/colors';
+import { ColorScheme } from '@/shared/ui/theme/colorScheme';
 import { typography } from '@/shared/ui/theme/typography';
-import { useMemo } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 import { useComments } from '../hooks/useComments';
 import { Comment } from './Comment';
@@ -9,15 +9,10 @@ import { Comment } from './Comment';
 export const CommentList = ({ id }: { id: number }) => {
     const { data, isLoading, error, isError } = useComments(id);
     const { theme } = useTheme();
-    const backgroundColor = useMemo(() => {
-        return { backgroundColor: theme === 'light' ? COLORS.white : COLORS.dark };
-    }, [theme]);
-    const textColor = useMemo(() => {
-        return theme === 'light' ? COLORS.dark : COLORS.white;
-    }, [theme]);
+
     if (isLoading) {
         return (
-            <View style={[styles.centerContainer, backgroundColor]}>
+            <View style={[styles.centerContainer, { backgroundColor: ColorScheme[theme].backgroundColor }]}>
                 <ActivityIndicator
                     size="large"
                     color={COLORS.purple}
@@ -29,7 +24,7 @@ export const CommentList = ({ id }: { id: number }) => {
 
     if (isError) {
         return (
-            <View style={[styles.centerContainer, backgroundColor]}>
+            <View style={[styles.centerContainer, { backgroundColor: ColorScheme[theme].backgroundColor }]}>
                 <Text style={{ color: 'red' }}>Ошибка: {error?.message}</Text>
             </View>
         );
@@ -39,14 +34,19 @@ export const CommentList = ({ id }: { id: number }) => {
     console.log(isError, error);
     return (
         <>
-            <Text style={[typography.h3, { color: textColor, textAlign: 'justify' }]}>Comments:</Text>
+            <Text style={[typography.h3, { color: ColorScheme[theme].textColor, textAlign: 'justify' }]}>
+                Comments:
+            </Text>
             <FlatList
                 data={data ?? []}
                 renderItem={({ item }) => <Comment {...item} />}
                 initialNumToRender={6}
                 keyExtractor={(item) => String(item.id)}
                 maxToRenderPerBatch={5}
-                contentContainerStyle={[{ padding: 5, gap: 20 }, backgroundColor]}
+                contentContainerStyle={[
+                    { padding: 5, gap: 20 },
+                    { backgroundColor: ColorScheme[theme].backgroundColor },
+                ]}
                 ListEmptyComponent={<Text style={styles.emptyText}>Comments not found</Text>}
             />
         </>

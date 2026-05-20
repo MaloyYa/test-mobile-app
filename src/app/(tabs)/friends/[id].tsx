@@ -1,5 +1,5 @@
-import { ProfileScreen } from '@/features/Profile/ProfileScreen';
+import { OtherUserProfileScreen } from '@/features/Profile/OtherUserProfileScreen';
 
 export default function Id() {
-    return <ProfileScreen />;
+    return <OtherUserProfileScreen />;
 }

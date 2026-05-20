@@ -1,6 +1,6 @@
 import { useTheme } from '@/shared/hooks/useTheme';
 import { TPost } from '@/shared/types/Post';
-import { COLORS } from '@/shared/ui/theme/colors';
+import { ColorScheme } from '@/shared/ui/theme/colorScheme';
 import { BOX_SHADOW } from '@/shared/ui/theme/shadow';
 
 import { typography } from '@/shared/ui/theme/typography';
@@ -10,16 +10,6 @@ import { Pressable, StyleSheet, Text } from 'react-native';
 
 export const Post = memo((post: Partial<TPost>) => {
     const { theme } = useTheme();
-
-    const textColor = useMemo(() => {
-        if (theme === 'dark') {
-            return { color: COLORS.white };
-        } else {
-            return {
-                color: COLORS.dark,
-            };
-        }
-    }, [theme]);
 
     const containerStyle = useMemo(() => {
         const style = StyleSheet.flatten([
@@ -45,13 +35,13 @@ export const Post = memo((post: Partial<TPost>) => {
             asChild>
             <Pressable style={containerStyle}>
                 <Text
-                    style={[styles.text, textColor, typography.h2]}
+                    style={[styles.text, { color: ColorScheme[theme].textColor }, typography.h2]}
                     numberOfLines={1}
                     ellipsizeMode="tail">
                     {post.title}
                 </Text>
                 <Text
-                    style={[styles.text, textColor, typography.p]}
+                    style={[styles.text, { color: ColorScheme[theme].textColor }, typography.p]}
                     numberOfLines={3}
                     ellipsizeMode="tail">
                     {post.body}

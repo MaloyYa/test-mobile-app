@@ -1,6 +1,6 @@
 import { apiClient } from '@/core/api/apiClient';
+import { TPost } from '@/shared/types/Post';
 import { useQuery } from '@tanstack/react-query';
-import { TPost } from '../types/Post';
 
 export const usePosts = () => {
     return useQuery({

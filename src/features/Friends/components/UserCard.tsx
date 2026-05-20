@@ -2,6 +2,7 @@ import Avatar from '@/shared/components/Avatar';
 import { useTheme } from '@/shared/hooks/useTheme';
 import { TUser } from '@/shared/types/User';
 import { COLORS } from '@/shared/ui/theme/colors';
+import { ColorScheme } from '@/shared/ui/theme/colorScheme';
 import { BOX_SHADOW } from '@/shared/ui/theme/shadow';
 import { TEXT_TRANSFORMS } from '@/shared/ui/theme/textTransform';
 import { typography } from '@/shared/ui/theme/typography';
@@ -11,12 +12,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 export const UserCard = ({ name, id, username, address }: TUser) => {
     const { theme } = useTheme();
-    const backgroundColor = useMemo(() => {
-        return { backgroundColor: theme === 'light' ? COLORS.white : COLORS.dark };
-    }, [theme]);
-    const textColor = useMemo(() => {
-        return theme === 'light' ? COLORS.dark : COLORS.white;
-    }, [theme]);
+
     const boxShadow = useMemo(() => {
         return theme === 'light' ? BOX_SHADOW.light : BOX_SHADOW.dark;
     }, [theme]);
@@ -36,9 +32,9 @@ export const UserCard = ({ name, id, username, address }: TUser) => {
             }}
             asChild>
             <Pressable style={containterStyle}>
-                <Avatar style={{ backgroundColor: textColor }} />
+                <Avatar style={{ backgroundColor: ColorScheme[theme].textColor }} />
                 <View style={styles.infoContainer}>
-                    <Text style={[typography.p, { color: textColor }]}>{name}</Text>
+                    <Text style={[typography.h4, { color: ColorScheme[theme].textColor }]}>{name}</Text>
                     <Text
                         style={[
                             typography.p,
@@ -48,7 +44,7 @@ export const UserCard = ({ name, id, username, address }: TUser) => {
                         @{username}
                     </Text>
 
-                    <Text style={[typography.p, { color: textColor, textTransform: 'capitalize' }]}>
+                    <Text style={[typography.p, { color: ColorScheme[theme].textColor, textTransform: 'capitalize' }]}>
                         <Text style={{ fontWeight: 700 }}>City:</Text> {address.city}
                     </Text>
                 </View>

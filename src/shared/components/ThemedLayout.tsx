@@ -1,28 +1,24 @@
 import { Stack } from 'expo-router';
-import React, { useMemo } from 'react';
+import React from 'react';
 import { StatusBar } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '../hooks/useTheme';
-import { COLORS } from '../ui/theme/colors';
+import { ColorScheme } from '../ui/theme/colorScheme';
 
 export const ThemedLayout = () => {
     const { theme } = useTheme();
 
-    const backgroundColor = useMemo(() => {
-        return theme === 'light' ? COLORS.white : COLORS.dark;
-    }, [theme]);
-
     return (
         <>
             <StatusBar barStyle={theme === 'light' ? 'dark-content' : 'light-content'} />
-            <SafeAreaView style={{ flex: 1, backgroundColor }}>
+            <SafeAreaView style={{ flex: 1, backgroundColor: ColorScheme[theme].backgroundColor }}>
                 <Stack>
                     <Stack.Screen
                         name="(tabs)"
                         options={{
                             headerShown: false,
 
-                            contentStyle: { backgroundColor },
+                            contentStyle: { backgroundColor: ColorScheme[theme].backgroundColor },
                         }}
                     />
                 </Stack>

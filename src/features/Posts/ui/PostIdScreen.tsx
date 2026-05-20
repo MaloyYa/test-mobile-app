@@ -1,8 +1,7 @@
 import { useTheme } from '@/shared/hooks/useTheme';
-import { COLORS } from '@/shared/ui/theme/colors';
+import { ColorScheme } from '@/shared/ui/theme/colorScheme';
 import { typography } from '@/shared/ui/theme/typography';
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { CommentList } from '../components/CommentList';
 
@@ -14,19 +13,13 @@ export const PostIdScreen = () => {
     }>();
     const postId = parseInt(id as string, 10);
     const { theme } = useTheme();
-    const backgroundColor = useMemo(() => {
-        return theme === 'light' ? COLORS.white : COLORS.dark;
-    }, [theme]);
-    const textColor = useMemo(() => {
-        return theme === 'light' ? COLORS.dark : COLORS.white;
-    }, [theme]);
 
     return (
         <View
             style={[
                 styles.mainContainer,
                 {
-                    backgroundColor: backgroundColor,
+                    backgroundColor: ColorScheme[theme].backgroundColor,
                 },
             ]}>
             <Stack.Screen
@@ -36,16 +29,22 @@ export const PostIdScreen = () => {
                     headerBackTitle: 'Go posts',
 
                     headerTitleStyle: {
-                        color: textColor,
+                        color: ColorScheme[theme].textColor,
                     },
                     headerStyle: {
-                        backgroundColor: backgroundColor,
+                        backgroundColor: ColorScheme[theme].backgroundColor,
                     },
                 }}
             />
             <View>
-                <Text style={[typography.h2, { color: textColor }]}>{title}</Text>
-                <Text style={[typography.p, { color: textColor, textAlign: 'justify', marginBottom: 10 }]}>{body}</Text>
+                <Text style={[typography.h2, { color: ColorScheme[theme].textColor }]}>{title}</Text>
+                <Text
+                    style={[
+                        typography.p,
+                        { color: ColorScheme[theme].textColor, textAlign: 'justify', marginBottom: 10 },
+                    ]}>
+                    {body}
+                </Text>
             </View>
             <CommentList id={postId} />
         </View>
